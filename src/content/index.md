@@ -12,17 +12,23 @@ title: "Home Page Index"
 
 --- -->
 
-I'm Jared. I'm 26 years old and based out of Miami, FL.
-
+<!--
 ## Engineering
 
 I'm a software engineer currently focused on offline-first critical systems and hardware integrations.
 
 I’m obsessed with reliability; mostly adopting Richard Hipps SQLite software design philosophy.
+-->
+
+<div class="bio-columns">
+<section>
 
 ## Now
 
 Currently working on [@marmotsystems](https://www.marmotsystems.com/) — a direct store delivery platform for distribution companies.
+
+</section>
+<section>
 
 ## Then
 
@@ -33,6 +39,9 @@ Built a gamified edtech startup whose software integrated with schools’ learni
 Studied CIT at Florida International University.
 
 Worked at a Miami-based distribution company to put myself through college.
+
+</section>
+</div>
 
 <!--
 At [marmot](https://www.marmotsystems.com/), I try to exercise my reliablity-first software design philosophy. If [marmot](https://www.marmotsystems.com/) fails, companies can lose hundreds to thousands of dollars per day.

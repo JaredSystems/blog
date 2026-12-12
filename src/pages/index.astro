@@ -1,7 +1,8 @@
 ---
 import "../styles/home.css";
-import GoogleAnalytics from "../components/GoogleAnalytics.astro";
-import PrivateTraffic from "../components/PrivateTraffic.astro";
+import NightNotes from "../layouts/NightNotes.astro";
+import Bookshelf from "../components/Bookshelf.astro";
+import HomeQuote from "../components/HomeQuote.astro";
 import IndexContent from "../content/index.md";
 import { getCollection } from "astro:content";
 
@@ -17,31 +18,18 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
 });
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>jaredsystems</title>
-		<GoogleAnalytics />
-		<PrivateTraffic />
-	</head>
-	<body>
-		<a class="skip-link" href="#intro">Skip to content</a>
-		<header class="identity">
-			<h1><a href="/" aria-current="page">Jared</a></h1>
-			<nav aria-label="Personal pages">
-				<a href="/career">Career</a>
-				<a href="/books">Books</a>
-				<a href="/papers">Papers</a>
-				<a href="/music">Music</a>
-				<a href="https://github.com/JaredSystems">GitHub <span aria-hidden="true">↗</span></a>
-			</nav>
-		</header>
+<NightNotes title="jaredsystems" mainId="intro" wide>
+  <HomeQuote />
+  <div class="home-bio">
+    <IndexContent />
+  </div>
 
-		<main id="intro">
-			<IndexContent />
+  <section class="home-library" aria-labelledby="library-heading">
+    <h2 id="library-heading">
+      <a href="/books">Personal Library <span aria-hidden="true">→</span></a>
+    </h2>
+    <Bookshelf compact />
+  </section>
 
 		<!-- <section class="section" aria-labelledby="writings-heading">
 			<h2 id="writings-heading">Personal Writings</h2>
@@ -56,6 +44,4 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
 				))}
 			</ul>
 		</section> -->
-		</main>
-	</body>
-</html>
+</NightNotes>

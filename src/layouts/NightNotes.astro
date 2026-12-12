@@ -1,0 +1,51 @@
+---
+import "../styles/night-notes.css";
+import GoogleAnalytics from "../components/GoogleAnalytics.astro";
+import PrivateTraffic from "../components/PrivateTraffic.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  mainId?: string;
+  wide?: boolean;
+}
+
+const { title, description, mainId = "main-content", wide = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const NameTag = path === "/" ? "h1" : "p";
+const pages = [
+  { href: "/", label: "Home" },
+  { href: "/career", label: "Career" },
+  { href: "/books", label: "Books" },
+  { href: "/music", label: "Music" },
+  { href: "/papers", label: "Papers" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <GoogleAnalytics />
+    <PrivateTraffic />
+  </head>
+  <body>
+    <a class="skip-link" href={`#${mainId}`}>Skip to content</a>
+    <header class="identity">
+      <NameTag class="site-name"><a href="/">Jared</a></NameTag>
+      <nav aria-label="Personal pages">
+        {pages.map(({ href, label }) => (
+          <a href={href} aria-current={href === path ? "page" : undefined}>{label}</a>
+        ))}
+        <a href="https://github.com/JaredSystems">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id={mainId} class:list={[{ wide }]} tabindex="-1">
+      <slot />
+    </main>
+  </body>
+</html>

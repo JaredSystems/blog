@@ -1,0 +1,164 @@
+.career section {
+  margin-top: 2rem;
+}
+
+.career h2 {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin: 0 0 1.1rem;
+  color: var(--muted);
+  font: 400 .8rem/1.5 ui-monospace, monospace;
+}
+
+.career h2::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--rule);
+}
+
+.career h3 {
+  margin: 0;
+  font: 400 1.8rem/1.2 var(--serif);
+  letter-spacing: -.012em;
+}
+
+.career h3 a {
+  text-decoration-color: #78836f;
+  text-underline-offset: .15em;
+}
+
+.career h3 a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.career ul + h3 {
+  margin-top: 1.55rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.career h3 + p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .2rem 1rem;
+  margin: .4rem 0 0;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.career strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.career h4 {
+  margin: .8rem 0 0;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 500;
+}
+
+.career .period {
+  color: var(--muted);
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.career ul {
+  margin: .8rem 0 0;
+  padding-left: 1.05rem;
+  font-size: .95rem;
+}
+
+.career li {
+  padding-left: .2rem;
+}
+
+.career li::marker {
+  color: var(--muted);
+  font-size: .7em;
+}
+
+.career li + li {
+  margin-top: .35rem;
+}
+
+.career li p {
+  margin: 0;
+}
+
+.career details {
+  margin-top: 1.1rem;
+  border-block: 1px solid var(--rule);
+}
+
+.career summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: .7rem;
+  color: var(--ink);
+  font: 400 1.4rem/1.25 var(--serif);
+  cursor: pointer;
+  list-style: none;
+}
+
+.career summary::-webkit-details-marker {
+  display: none;
+}
+
+.career summary:hover {
+  color: var(--accent);
+}
+
+.career summary::after {
+  content: "+";
+  content: "+" / "";
+  color: var(--accent);
+  font: 1rem ui-monospace, monospace;
+}
+
+.career details[open] summary::after {
+  content: "−";
+  content: "−" / "";
+}
+
+.career dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: .65rem 1.25rem;
+  margin: .25rem 0 1rem;
+  font-size: .9rem;
+}
+
+.career dt {
+  color: var(--muted);
+}
+
+.career dd {
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .career section {
+    margin-top: 1.6rem;
+  }
+
+  .career h3 + p {
+    flex-direction: column;
+  }
+
+  .career dl {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .career dd + dt {
+    margin-top: .7rem;
+  }
+}
