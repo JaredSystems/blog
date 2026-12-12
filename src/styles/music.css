@@ -1,0 +1,195 @@
+.rotation {
+  margin-top: 2rem;
+}
+
+.rotation-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+  color: var(--muted);
+  font: 400 .8rem/1.5 ui-monospace, monospace;
+}
+
+.rotation-heading h2 {
+  margin: 0;
+  font: inherit;
+}
+
+.rotation-heading::before {
+  content: "";
+  order: 1;
+  flex: 1;
+  border-top: 1px solid var(--rule);
+}
+
+.rotation-heading span {
+  order: 2;
+  white-space: nowrap;
+}
+
+.record {
+  display: grid;
+  grid-template-columns: 6.75rem minmax(0, 1fr);
+  grid-template-areas: "cover heading" "cover tracks";
+  align-items: start;
+  column-gap: 1.25rem;
+}
+
+.record + .record {
+  margin-top: 1.35rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--rule);
+}
+
+.record-cover {
+  grid-area: cover;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.record-heading {
+  grid-area: heading;
+}
+
+.record-heading h3 {
+  margin: 0;
+  color: var(--ink);
+  font: 400 1.85rem/1.12 var(--serif);
+  letter-spacing: -.012em;
+  text-wrap: pretty;
+}
+
+.record-heading p {
+  margin: .35rem 0 0;
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.record-heading p span {
+  margin-inline: .15rem;
+}
+
+.record-tracks {
+  grid-area: tracks;
+  margin: .75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.record-tracks li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1rem;
+  padding-block: .35rem;
+  border-top: 1px solid var(--rule);
+}
+
+.song a {
+  color: var(--ink);
+  font-size: .94rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.song a span {
+  color: var(--accent);
+  font-size: .72em;
+  vertical-align: .1em;
+}
+
+.song a:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.song small {
+  display: block;
+  color: var(--muted);
+  font-size: .79rem;
+  line-height: 1.5;
+}
+
+.track-preview button:not([hidden]) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 44px;
+  min-width: 4.6rem;
+  padding: .25rem;
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+  font: inherit;
+  font-size: .78rem;
+  cursor: pointer;
+}
+
+.track-preview button:is(:hover, :focus-visible) {
+  color: var(--ink);
+}
+
+.track-preview button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+.preview-symbol {
+  box-sizing: border-box;
+  width: .52rem;
+  height: .6rem;
+  border-block: .3rem solid transparent;
+  border-left: .52rem solid currentColor;
+}
+
+button[data-playing="true"] .preview-symbol {
+  border: 0;
+  border-inline: .18rem solid currentColor;
+}
+
+.preview-meter {
+  position: absolute;
+  inset: auto .3rem .55rem;
+  height: 1px;
+  background: linear-gradient(to right, currentColor var(--progress, 0%), transparent 0);
+}
+
+button[data-playing="true"] .preview-meter {
+  background-color: var(--rule);
+}
+
+.preview-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.preview-status:not(:empty) {
+  margin: .2rem 0 .5rem;
+}
+
+@media (max-width: 560px) {
+  .rotation {
+    margin-top: 1.6rem;
+  }
+
+  .record {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    grid-template-areas: "cover heading" "tracks tracks";
+    column-gap: 1rem;
+  }
+
+  .record-heading {
+    align-self: center;
+  }
+
+  .record-heading h3 {
+    font-size: 1.65rem;
+  }
+}

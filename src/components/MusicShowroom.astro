@@ -1,159 +1,118 @@
 ---
-import { musicTracks } from "../data/music";
+import { musicAlbums } from "../data/music";
+import "../styles/music.css";
+
+const trackCount = musicAlbums.reduce((count, album) => count + album.tracks.length, 0);
 ---
 
-<section class="music-showroom" aria-labelledby="music-heading">
-  <header class="music-showroom-heading">
-    <div>
-      <p class="music-kicker">current rotation</p>
-      <h1 id="music-heading">Music I'm obsessed with</h1>
-    </div>
-    <p>{musicTracks.length} tracks</p>
+<section class="rotation" aria-labelledby="rotation-heading">
+  <header class="rotation-heading">
+    <h2 id="rotation-heading">Current rotation</h2>
+    <span>{trackCount} tracks</span>
   </header>
 
-  <div class="track-grid">
-    {musicTracks.map((track, index) => (
-      <article class="track-card">
-        <div class="track-cover-shell">
-          <img
-            class="track-cover"
-            src={track.cover}
-            alt={`${track.album} album cover`}
-            loading={index < 4 ? "eager" : "lazy"}
-            decoding="async"
-          />
-          <span class="track-number" aria-hidden="true">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-        </div>
+  {musicAlbums.map((album, index) => (
+    <section class="record" aria-labelledby={`album-${index}`}>
+      <img
+        class="record-cover"
+        src={album.cover}
+        alt=""
+        width="320"
+        height="320"
+        loading={index < 2 ? "eager" : "lazy"}
+        decoding="async"
+      />
+      <header class="record-heading">
+        <h3 id={`album-${index}`}>{album.title}</h3>
+        <p>{album.artist} <span aria-hidden="true">·</span> <time>{album.year}</time></p>
+      </header>
 
-        <div class="track-copy">
-          <h2>{track.title}</h2>
-          <p class="track-artist">{track.artist}</p>
-          <p class="track-album">{track.album} · {track.year}</p>
-        </div>
-
-        <button
-          class="preview-button"
-          type="button"
-          data-track-player
-          data-preview={track.preview}
-          data-track-title={track.title}
-          aria-label={`Play a preview of ${track.title}`}
-          aria-pressed="false"
-        >
-          <span class="preview-icon" aria-hidden="true">
-            <svg class="play-icon" viewBox="0 0 16 16">
-              <path d="M4 2.7v10.6L13 8 4 2.7Z" fill="currentColor"></path>
-            </svg>
-            <svg class="pause-icon" viewBox="0 0 16 16">
-              <path d="M3.5 2.5h3v11h-3zm6 0h3v11h-3z" fill="currentColor"></path>
-            </svg>
-          </span>
-          <span class="preview-copy">
-            <span data-preview-label>play preview</span>
-            <span class="preview-progress" aria-hidden="true">
-              <span data-preview-progress></span>
-            </span>
-          </span>
-        </button>
-
-        <a class="track-link" href={track.url} target="_blank" rel="noreferrer">
-          Apple Music <span aria-hidden="true">↗</span>
-        </a>
-      </article>
-    ))}
-  </div>
-
+      <ul class="record-tracks" role="list">
+        {album.tracks.map((track) => (
+          <li>
+            <div class="song">
+              <a href={track.url} target="_blank" rel="noreferrer"
+                aria-label={`${track.title} on Apple Music`} title="Open in Apple Music">
+                {track.title} <span aria-hidden="true">↗</span>
+              </a>
+              {track.featuring && <small>feat. {track.featuring}</small>}
+            </div>
+            <div class="track-preview" data-track-title={track.title}>
+              <audio src={track.preview} preload="none"></audio>
+              <button type="button" hidden aria-label={`Play preview of ${track.title}`}>
+                <span class="preview-symbol" aria-hidden="true"></span>
+                <span data-label>Preview</span>
+                <span class="preview-meter" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p class="preview-status" role="status"></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 </section>
 
 <script>
-  const players = Array.from(
-    document.querySelectorAll<HTMLButtonElement>("[data-track-player]"),
-  );
+  let selected: HTMLAudioElement | null = null;
 
-  let activeAudio: HTMLAudioElement | null = null;
-  let activeButton: HTMLButtonElement | null = null;
+  document.querySelectorAll<HTMLElement>(".track-preview").forEach((preview) => {
+    const audio = preview.querySelector("audio")!;
+    const button = preview.querySelector("button")!;
+    const label = button.querySelector<HTMLElement>("[data-label]")!;
+    const status = preview.parentElement!.querySelector<HTMLElement>(".preview-status")!;
+    const title = preview.dataset.trackTitle;
+    let failed = false;
+    button.hidden = false;
 
-  const setPlaying = (button: HTMLButtonElement, playing: boolean) => {
-    button.dataset.playing = String(playing);
-    button.setAttribute("aria-pressed", String(playing));
-    button.setAttribute(
-      "aria-label",
-      `${playing ? "Pause" : "Play"} a preview of ${button.dataset.trackTitle}`,
-    );
+    function updateButton() {
+      const playing = !failed && !audio.paused && !audio.ended;
+      button.dataset.playing = String(playing);
+      if (failed) {
+        label.textContent = "Retry";
+        button.setAttribute("aria-label", `Retry preview of ${title}`);
+        return;
+      }
+      label.textContent = playing ? "Pause" : "Preview";
+      button.setAttribute("aria-label", `${playing ? "Pause" : "Play"} preview of ${title}`);
+    }
 
-    const label = button.querySelector<HTMLElement>("[data-preview-label]");
-    if (label) label.textContent = playing ? "pause preview" : "play preview";
-  };
+    function showError() {
+      failed = true;
+      updateButton();
+      button.style.removeProperty("--progress");
+      status.textContent = "Preview unavailable. Select the song title to listen on Apple Music.";
+    }
 
-  const resetProgress = (button: HTMLButtonElement) => {
-    const progress = button.querySelector<HTMLElement>("[data-preview-progress]");
-    if (progress) progress.style.width = "0%";
-  };
+    audio.addEventListener("play", updateButton);
+    audio.addEventListener("pause", updateButton);
+    audio.addEventListener("ended", updateButton);
+    audio.addEventListener("timeupdate", () => {
+      const fraction = !audio.ended && audio.duration > 0 ? audio.currentTime / audio.duration : 0;
+      button.style.setProperty("--progress", `${fraction * 100}%`);
+    });
 
-  const markUnavailable = (button: HTMLButtonElement) => {
-    setPlaying(button, false);
-    const label = button.querySelector<HTMLElement>("[data-preview-label]");
-    if (label) label.textContent = "preview unavailable";
-  };
-
-  players.forEach((button) => {
     button.addEventListener("click", async () => {
-      if (activeButton === button && activeAudio) {
-        if (activeAudio.paused) {
-          try {
-            await activeAudio.play();
-            setPlaying(button, true);
-          } catch {
-            markUnavailable(button);
-          }
-        } else {
-          activeAudio.pause();
-          setPlaying(button, false);
-        }
+      if (!failed && !audio.paused) {
+        audio.pause();
         return;
       }
 
-      if (activeAudio && activeButton) {
-        activeAudio.pause();
-        setPlaying(activeButton, false);
-        resetProgress(activeButton);
+      if (selected && selected !== audio) {
+        selected.pause();
+        selected.currentTime = 0;
       }
-
-      const preview = button.dataset.preview;
-      if (!preview) return;
-
-      const audio = new Audio(preview);
-      activeAudio = audio;
-      activeButton = button;
-
-      audio.addEventListener("timeupdate", () => {
-        const progress = button.querySelector<HTMLElement>("[data-preview-progress]");
-        if (progress && Number.isFinite(audio.duration)) {
-          progress.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
-        }
-      });
-
-      audio.addEventListener("ended", () => {
-        setPlaying(button, false);
-        resetProgress(button);
-        activeAudio = null;
-        activeButton = null;
-      });
-
-      audio.addEventListener("error", () => {
-        markUnavailable(button);
-        activeAudio = null;
-        activeButton = null;
-      });
+      selected = audio;
+      failed = false;
+      status.textContent = "";
+      if (audio.error) audio.load();
 
       try {
         await audio.play();
-        setPlaying(button, true);
-      } catch {
-        markUnavailable(button);
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === "AbortError")) showError();
       }
     });
+    audio.addEventListener("error", showError);
   });
 </script>

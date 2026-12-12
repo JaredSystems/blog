@@ -1,7 +1,6 @@
 ---
 import "../styles/global.css";
-import GoogleAnalytics from "../components/GoogleAnalytics.astro";
-import PrivateTraffic from "../components/PrivateTraffic.astro";
+import NightNotes from "../layouts/NightNotes.astro";
 
 export const prerender = true;
 
@@ -41,51 +40,21 @@ const screenshots = [
 ];
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Galaxity Learning | jaredsystems</title>
-    <GoogleAnalytics />
-    <PrivateTraffic />
-  </head>
-  <body>
-    <div class="img-wrapper">
-      <img class="pfp-img" src="/jared-black-bg.png" alt="jared" />
-      <h2>jared</h2>
-    </div>
+<NightNotes title="Galaxity Learning | jaredsystems">
+  <section class="galaxity-intro">
+    <h1>Galaxity Learning</h1>
+    <p>
+      Galaxity Learning is an AI math tutoring application that integrates
+      with schools learning management systems, so students can get curated
+      tutoring based on their strengths and weaknesses.
+    </p>
+  </section>
 
-    <nav class="nav">
-      <div><a href="/">home</a></div>
-      <div><a href="/books">books</a></div>
-      <div><a href="/music">music</a></div>
-      <div><a href="/career" >career</a></div>
-      <div><a href="/papers">papers</a></div>
-
-      <div><a href="https://github.com/JaredSystems">github</a></div>
-    </nav>
-
-    <main class="main">
-
-      <section class="galaxity-intro">
-        <h1>Galaxity Learning</h1>
-        <p>
-          Galaxity Learning is an AI math tutoring application that integrates
-          with schools learning management systems, so students can get curated
-          tutoring based on their strengths and weaknesses.
-        </p>
-      </section>
-
-      <section class="galaxity-gallery" aria-label="Galaxity Learning screenshots">
-        {screenshots.map((screenshot) => (
-          <figure>
-            <img src={screenshot.src} alt={screenshot.alt} loading="lazy" />
-          </figure>
-        ))}
-      </section>
-    </main>
-  </body>
-</html>
+  <section class="galaxity-gallery" aria-label="Galaxity Learning screenshots">
+    {screenshots.map((screenshot) => (
+      <figure>
+        <img src={screenshot.src} alt={screenshot.alt} loading="lazy" />
+      </figure>
+    ))}
+  </section>
+</NightNotes>
