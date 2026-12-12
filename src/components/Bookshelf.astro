@@ -44,12 +44,24 @@ const firstRowSize = compact ? 6 : 5;
   }
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    /* Four CSS pixels land on whole device pixels at common fractional zoom levels. */
+    .shelf {
+      --lift-steps: 3;
+    }
+
+    @media (resolution: 1dppx), (resolution: 2dppx), (resolution: 3dppx) {
+      .shelf { --lift-steps: 12; }
+    }
+
     .shelf img {
-      transition: box-shadow 200ms ease-out;
+      position: relative;
+      top: 0;
+      transition: top 150ms steps(var(--lift-steps)), box-shadow 180ms ease-out;
     }
 
     .shelf li:hover img {
-      box-shadow: 0 8px 16px rgb(0 0 0 / 30%), 0 0 0 1px rgb(231 231 222 / 25%);
+      top: -12px;
+      box-shadow: 0 12px 18px rgb(0 0 0 / 38%), 0 0 0 1px rgb(231 231 222 / 25%);
     }
   }
 
