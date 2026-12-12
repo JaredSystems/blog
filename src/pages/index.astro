@@ -1,8 +1,8 @@
 ---
-import "../styles/global.css";
+import "../styles/home.css";
 import GoogleAnalytics from "../components/GoogleAnalytics.astro";
 import PrivateTraffic from "../components/PrivateTraffic.astro";
-import IndexContent from "../content/index.md"
+import IndexContent from "../content/index.md";
 import { getCollection } from "astro:content";
 
 export const prerender = true;
@@ -22,34 +22,26 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="" />
 		<meta name="generator" content={Astro.generator} />
 		<title>jaredsystems</title>
 		<GoogleAnalytics />
-    <PrivateTraffic />
+		<PrivateTraffic />
 	</head>
-  <body class="home-page">
-	<div class="img-wrapper">
-<img class="pfp-img" src="/jared-black-bg.png" alt="jared" />
-  <h2>jared</h2>
-</div>
+	<body>
+		<a class="skip-link" href="#intro">Skip to content</a>
+		<header class="identity">
+			<h1><a href="/" aria-current="page">Jared</a></h1>
+			<nav aria-label="Personal pages">
+				<a href="/career">Career</a>
+				<a href="/books">Books</a>
+				<a href="/papers">Papers</a>
+				<a href="/music">Music</a>
+				<a href="https://github.com/JaredSystems">GitHub <span aria-hidden="true">↗</span></a>
+			</nav>
+		</header>
 
-
-<nav class="nav">
-  <div><a href="/" class="active">home</a></div>
-    <div><a href="/books">books</a></div>
-  <div><a href="/music">music</a></div>
-  <div><a href="/career">career</a></div>
-  <div><a href="/papers">papers</a></div>
-
-	<div><a href="https://github.com/JaredSystems">github</a></div>
-		<!-- <div><a href="https://x.com/jaredsystems">x.com</a></div> -->
-	
-	</nav>
-
-	<main class="main">
-
-		<IndexContent/>
+		<main id="intro">
+			<IndexContent />
 
 		<!-- <section class="section" aria-labelledby="writings-heading">
 			<h2 id="writings-heading">Personal Writings</h2>
@@ -64,7 +56,6 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
 				))}
 			</ul>
 		</section> -->
-	</main>
-
-  </body>
+		</main>
+	</body>
 </html>
